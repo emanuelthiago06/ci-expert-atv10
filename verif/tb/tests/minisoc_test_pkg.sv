@@ -18,5 +18,7 @@ package minisoc_test_pkg;
   `include "minisoc_smoke_test.svh"
   `include "minisoc_spi_basic_test.svh"
   `include "minisoc_mem_basic_test.svh"
+  `include "minisoc_dpi_test.svh"
+  `include "minisoc_aes_test.svh"
 
 endpackage : minisoc_test_pkg

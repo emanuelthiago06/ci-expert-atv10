@@ -7,7 +7,9 @@
 #   make gui TEST=<test>                 run under Verdi/DVE interactive
 #   make clean
 #
-# Run from verif/sim.
+# Run from verif/sim. The AES refmod (DPI-C) needs Crypto++ installed under
+# $(CRYPTOPP) (default $HOME/cryptopp_local, see tb/refmod/README.md);
+# override with: make compile CRYPTOPP=/path/to/cryptopp
 # -----------------------------------------------------------------------------
 
 TEST      ?= minisoc_smoke_test
@@ -20,10 +22,21 @@ VCS_ARGS  ?=
 LOG_DIR   := logs
 SIMV      := ./simv
 
+# AES reference model: C++ sources (DPI-C) + Crypto++ static library.
+# refmod.cpp is NOT listed: aes_dpi_wrapper.cpp already #includes it.
+# C flags use absolute paths because VCS compiles the C++ from inside csrc/.
+CRYPTOPP  ?= $(HOME)/cryptopp_local
+DPI_DIR   := $(abspath ../tb/refmod/cpp)
+DPI_SRC   := $(DPI_DIR)/aes_dpi_wrapper.cpp $(DPI_DIR)/aux_aes.cpp
+DPI_FLAGS := $(DPI_SRC) \
+             -CFLAGS "-std=c++11 -I$(CRYPTOPP)/include -I$(DPI_DIR)" \
+             $(CRYPTOPP)/lib/libcryptopp.a
+
 VCS_FLAGS := -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps \
              -kdb -debug_access+all +lint=TFIPC-L \
              -assert svaext \
-             -f rtl.f -f tb.f -top tb_top -o $(SIMV)
+             -f rtl.f -f tb.f -top tb_top -o $(SIMV) \
+             $(DPI_FLAGS)
 
 ifeq ($(WAVES),1)
   VCS_FLAGS += +define+WAVES_FSDB
@@ -31,12 +44,19 @@ endif
 
 RUN_FLAGS = +UVM_TESTNAME=$(TEST) +ntb_random_seed=$(SEED) +UVM_VERBOSITY=$(VERB) $(SIM_ARGS)
 
-.PHONY: compile sim gui clean help
+.PHONY: compile sim gui clean help check_cryptopp
 
 help:
-	@sed -n '2,10p' Makefile
+	@sed -n '2,13p' Makefile
 
-compile:
+# fail early with a clear message instead of a long VCS link error
+check_cryptopp:
+	@test -f $(CRYPTOPP)/include/cryptopp/aes.h || \
+	  { echo "ERROR: Crypto++ headers not found in $(CRYPTOPP)/include (see tb/refmod/README.md)"; exit 1; }
+	@test -f $(CRYPTOPP)/lib/libcryptopp.a || \
+	  { echo "ERROR: $(CRYPTOPP)/lib/libcryptopp.a not found (see tb/refmod/README.md)"; exit 1; }
+
+compile: check_cryptopp
 	@mkdir -p $(LOG_DIR)
 	vcs $(VCS_FLAGS) $(VCS_ARGS) -l $(LOG_DIR)/compile.log
 
