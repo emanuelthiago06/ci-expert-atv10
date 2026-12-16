@@ -6,6 +6,9 @@ class minisoc_base_test extends uvm_test;
   minisoc_env     env;
   minisoc_env_cfg cfg;
 
+  // global watchdog; long tests change it before calling super.build_phase()
+  time test_timeout = 1ms;
+
   function new(string name, uvm_component parent);
     super.new(name, parent);
   endfunction
@@ -33,7 +36,7 @@ class minisoc_base_test extends uvm_test;
     env = minisoc_env::type_id::create("env", this);
 
     // stop the simulation if something hangs
-    uvm_top.set_timeout(1ms, 0);
+    uvm_top.set_timeout(test_timeout, 0);
   endfunction
 
   function void end_of_elaboration_phase(uvm_phase phase);

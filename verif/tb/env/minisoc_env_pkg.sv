@@ -16,6 +16,13 @@ package minisoc_env_pkg;
   import spi_agent_pkg::*;
   import mem_agent_pkg::*;
 
+  // C++ AES model bridge (DPI-C), used by aes_refmod
+  `include "aes_lib.svh"
+
+  // AES reference model (fed by the SPI and memory monitors)
+  `include "aes_ref_item.svh"
+  `include "aes_refmod.svh"
+
   `include "minisoc_env_cfg.svh"
   `include "minisoc_env.svh"
 

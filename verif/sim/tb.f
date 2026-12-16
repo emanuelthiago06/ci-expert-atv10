@@ -17,6 +17,9 @@
 ../tb/agents/mem_agent/mem_if.sv
 ../tb/agents/mem_agent/mem_agent_pkg.sv
 
+// Reference model (aes_lib.svh is `included by minisoc_env_pkg)
++incdir+../tb/refmod
+
 // Environment and tests
 +incdir+../tb/env
 ../tb/env/minisoc_env_pkg.sv

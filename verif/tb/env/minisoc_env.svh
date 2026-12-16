@@ -14,6 +14,8 @@ class minisoc_env extends uvm_env;
   spi_agent spi_agt;
   mem_agent mem_agt;
 
+  aes_refmod refmod;
+
   function new(string name, uvm_component parent);
     super.new(name, parent);
   endfunction
@@ -37,6 +39,17 @@ class minisoc_env extends uvm_env;
     rst_agt     = rst_agent::type_id::create("rst_agt", this);
     spi_agt     = spi_agent::type_id::create("spi_agt", this);
     mem_agt     = mem_agent::type_id::create("mem_agt", this);
+
+    refmod      = aes_refmod::type_id::create("refmod", this);
+  endfunction
+
+  // monitors -> reference model
+  //   SPI frames   -> analysis FIFO (refmod.spi_fifo)
+  //   memory items -> analysis imp  (refmod.mem_imp)
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    spi_agt.mon.ap.connect(refmod.spi_fifo.analysis_export);
+    mem_agt.mon.ap.connect(refmod.mem_imp);
   endfunction
 
 endclass : minisoc_env
