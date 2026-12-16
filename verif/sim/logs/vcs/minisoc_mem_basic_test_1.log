@@ -1,0 +1,172 @@
+Command: /home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/sim/./simv +UVM_TESTNAME=minisoc_mem_basic_test +ntb_random_seed=1 +UVM_VERBOSITY=UVM_MEDIUM -l logs/vcs/minisoc_mem_basic_test_1.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Nov 25 16:12 2026
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh(407) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test minisoc_mem_basic_test...
+*Verdi* Loading libsscore_vcs202506.so
+FSDB Dumper for VCS, Release Verdi_X-2025.06-SP2, Linux x86_64/64bit, 11/27/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'waves.fsdb'
+*Verdi* : Begin traversing the scope (tb_top), layer (0).
+*Verdi* : Enable +all dumping.
+*Verdi* : End of traversing.
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh(594) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               minisoc_mem_basic_test  -     @365 
+  env                      minisoc_env             -     @395 
+    mem_agt                mem_agent               -     @464 
+      drv                  mem_driver              -     @623 
+        rsp_port           uvm_analysis_port       -     @642 
+        seq_item_port      uvm_seq_item_pull_port  -     @632 
+      mon                  mem_monitor             -     @477 
+        ap                 uvm_analysis_port       -     @654 
+      sqr                  mem_sequencer           -     @486 
+        rsp_export         uvm_analysis_export     -     @495 
+        seq_item_export    uvm_seq_item_pull_imp   -     @613 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    mem_clk_agt            clk_agent               -     @428 
+      drv                  clk_driver              -     @819 
+        rsp_port           uvm_analysis_port       -     @838 
+        seq_item_port      uvm_seq_item_pull_port  -     @828 
+      mon                  clk_monitor             -     @673 
+        ap                 uvm_analysis_port       -     @850 
+      sqr                  clk_sequencer           -     @682 
+        rsp_export         uvm_analysis_export     -     @691 
+        seq_item_export    uvm_seq_item_pull_imp   -     @809 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    ref_clk_agt            clk_agent               -     @419 
+      drv                  clk_driver              -     @1015
+        rsp_port           uvm_analysis_port       -     @1034
+        seq_item_port      uvm_seq_item_pull_port  -     @1024
+      mon                  clk_monitor             -     @869 
+        ap                 uvm_analysis_port       -     @1046
+      sqr                  clk_sequencer           -     @878 
+        rsp_export         uvm_analysis_export     -     @887 
+        seq_item_export    uvm_seq_item_pull_imp   -     @1005
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    rst_agt                rst_agent               -     @446 
+      drv                  rst_driver              -     @1211
+        rsp_port           uvm_analysis_port       -     @1230
+        seq_item_port      uvm_seq_item_pull_port  -     @1220
+      mon                  rst_monitor             -     @1065
+        ap                 uvm_analysis_port       -     @1242
+      sqr                  rst_sequencer           -     @1074
+        rsp_export         uvm_analysis_export     -     @1083
+        seq_item_export    uvm_seq_item_pull_imp   -     @1201
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    spi_agt                spi_agent               -     @455 
+      drv                  spi_driver              -     @1407
+        rsp_port           uvm_analysis_port       -     @1426
+        seq_item_port      uvm_seq_item_pull_port  -     @1416
+      mon                  spi_monitor             -     @1261
+        ap                 uvm_analysis_port       -     @1438
+      sqr                  spi_sequencer           -     @1270
+        rsp_export         uvm_analysis_export     -     @1279
+        seq_item_export    uvm_seq_item_pull_imp   -     @1397
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    sys_clk_agt            clk_agent               -     @437 
+      mon                  clk_monitor             -     @1457
+        ap                 uvm_analysis_port       -     @1467
+--------------------------------------------------------------
+
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(16) @ 0: uvm_test_top [MEM_TEST] 1) Reset
+UVM_INFO ../tb/agents/rst_agent/rst_monitor.svh(54) @ 1000: uvm_test_top.env.rst_agt.mon [RST_MON] RST_ASSERT @1000
+UVM_INFO ../tb/agents/clk_agent/clk_monitor.svh(111) @ 2000: uvm_test_top.env.ref_clk_agt.mon [CLK_MON] CLK_START period=500ps (2000.0 MHz) @1750
+UVM_INFO ../tb/agents/rst_agent/rst_monitor.svh(54) @ 11000: uvm_test_top.env.rst_agt.mon [RST_MON] RST_DEASSERT @11000 (width=10000ps)
+UVM_INFO ../tb/agents/clk_agent/clk_monitor.svh(111) @ 35000: uvm_test_top.env.mem_clk_agt.mon [CLK_MON] CLK_START period=10000ps (100.0 MHz) @35000
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(20) @ 61000: uvm_test_top [MEM_TEST] 2) Write
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 75000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x000 data=0xa5a50000
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 95000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x001 data=0xa5a50001
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 115000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x002 data=0xa5a50002
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 135000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x003 data=0xa5a50003
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 155000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x004 data=0xa5a50004
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 175000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x005 data=0xa5a50005
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 195000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x006 data=0xa5a50006
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 215000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x007 data=0xa5a50007
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 235000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x3ff data=0xdeadbeef
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(25) @ 235000: uvm_test_top [MEM_TEST] 3) Read back
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 260000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x000 data=0xa5a50000
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 260000: uvm_test_top [CHK-MEM-00] addr 0x000 = 0xa5a50000 - OK
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 280000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x001 data=0xa5a50001
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 280000: uvm_test_top [CHK-MEM-00] addr 0x001 = 0xa5a50001 - OK
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 300000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x002 data=0xa5a50002
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 300000: uvm_test_top [CHK-MEM-00] addr 0x002 = 0xa5a50002 - OK
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 320000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x003 data=0xa5a50003
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 320000: uvm_test_top [CHK-MEM-00] addr 0x003 = 0xa5a50003 - OK
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 340000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x004 data=0xa5a50004
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 340000: uvm_test_top [CHK-MEM-00] addr 0x004 = 0xa5a50004 - OK
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 360000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x005 data=0xa5a50005
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 360000: uvm_test_top [CHK-MEM-00] addr 0x005 = 0xa5a50005 - OK
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 380000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x006 data=0xa5a50006
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 380000: uvm_test_top [CHK-MEM-00] addr 0x006 = 0xa5a50006 - OK
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 400000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x007 data=0xa5a50007
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 400000: uvm_test_top [CHK-MEM-00] addr 0x007 = 0xa5a50007 - OK
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 420000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x3ff data=0xdeadbeef
+UVM_INFO ../tb/tests/minisoc_mem_basic_test.svh(50) @ 420000: uvm_test_top [CHK-MEM-00] addr 0x3ff = 0xdeadbeef - OK
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 520000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../tb/tests/minisoc_base_test.svh(57) @ 520000: uvm_test_top [RESULT] *** TEST PASSED ***
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 520000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   39
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[CHK-MEM-00]     9
+[CLK_MON]     2
+[MEM_MON]    18
+[MEM_TEST]     3
+[RESULT]     1
+[RNTST]     1
+[RST_MON]     2
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called from file "/Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh", line 532.
+$finish at simulation time               520000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 520000 ps
+CPU Time:      0.140 seconds;       Data structure size:   0.8Mb
+Wed Nov 25 16:12:50 2026

@@ -1,0 +1,6 @@
+{"vcs1":{"timestamp_begin":1795647430.310242603, "rt":0.15, "ut":0.02, "st":0.01}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1795647430.131785099}
+{"VCS_COMP_START_TIME": 1795647430.131785099}
+{"VCS_COMP_END_TIME": 1795647430.471436039}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -kdb -debug_access+all +lint=TFIPC-L -assert svaext -f rtl.f -f tb.f -top tb_top -o ./simv +define+WAVES_FSDB -l logs/compile.log"}
+{"kdb": {"elabcom_name":"<Kdbresolver>", "log_dir":"./simv.daidir/kdbresolverLog"}}

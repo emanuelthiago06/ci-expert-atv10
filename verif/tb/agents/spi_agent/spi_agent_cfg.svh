@@ -12,6 +12,8 @@ int unsigned cs_setup_ps = 10_000;
 
 int unsigned cs_hold_ps = 10_000;
 
+int unsigned cs_idle_ps = 40_000; // 40 ns entre frames
+
 function new(string name = "spi_agent_cfg");
     super.new(name);
 endfunction

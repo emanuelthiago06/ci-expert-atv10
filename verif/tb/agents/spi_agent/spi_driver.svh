@@ -25,6 +25,7 @@ task run_phase(uvm_phase phase);
         seq_item_port.get_next_item(req);
         `uvm_info("SPI_DRV", $sformatf("Driving: %s", req.convert2string()), UVM_HIGH);
         drive_frame(req);
+        #(cfg.cs_idle_ps * 1ps);
         seq_item_port.item_done();
     end
 endtask

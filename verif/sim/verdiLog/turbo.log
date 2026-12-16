@@ -1,0 +1,4 @@
+Command Line: /Tools/synopsys/verdi/X-2025.06-SP2/platform/LINUXAMD64/bin/Novas -ssf /home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/sim/spi_basic.fsdb
+uname(Linux xmen15 4.18.0-553.89.1.el8_10.x86_64 #1 SMP Fri Dec 12 10:42:53 UTC 2025 x86_64)
+KdbImportParallelMixAllLib time 0.002235 0.001Signal SIGHUP is received. Shutting down...99513344 1299513344
+Signal SIGHUP is received. Shutting down...
