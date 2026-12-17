@@ -6,6 +6,8 @@ class minisoc_base_test extends uvm_test;
   minisoc_env     env;
   minisoc_env_cfg cfg;
 
+  bit [1:0] pll_div = 2'b11;
+  localparam int unsigned POLL_MAX = 2000;
   // global watchdog; long tests change it before calling super.build_phase()
   time test_timeout = 1ms;
 
@@ -52,7 +54,68 @@ class minisoc_base_test extends uvm_test;
     rst_seq.start(env.rst_agt.sqr);
   endtask
 
-  // the Makefile looks for "TEST PASSED" in the log
+  // --------------------------------------------------------------------------
+  // PLL on (BlockGuide sec. 9, steps 8-9); it stays on for the whole test
+  // --------------------------------------------------------------------------
+  task pll_bringup();
+    bit [31:0]   status;
+    int unsigned tries;
+
+    spi_wr(SPI_REG_SYSTEM_CONTROL, sys_ctrl(1'b0));
+    do begin
+      spi_rd(SPI_REG_SYSTEM_STATUS, status);
+      tries++;
+    end while (!status[0] && tries < POLL_MAX);
+
+    if (!status[0])
+      `uvm_fatal("AES_TEST", "PLL_LOCKED not seen")
+    `uvm_info("AES_TEST", $sformatf("PLL locked after %0d poll(s)", tries), UVM_LOW)
+  endtask
+
+  // --------------------------------------------------------------------------
+  // register values
+  // --------------------------------------------------------------------------
+  // SYSTEM_CONTROL: [0] MEM_SEL_AES, [1] PLL_ENABLE, [3:2] PLL_DIV_SEL
+  function bit [31:0] sys_ctrl(bit mem_sel_aes);
+    return {28'b0, pll_div, 1'b1, mem_sel_aes};
+  endfunction
+
+  // AES_CONTROL: [0] START, [1] DECRYPT, [4:2] MODE
+  function bit [31:0] aes_ctrl(aes_mode_e mode, bit dec, bit start);
+    return {27'b0, 3'(mode), dec, start};
+  endfunction
+
+  // --------------------------------------------------------------------------
+  // bus helpers (sequences from spi_seq_lib / mem_seq_lib)
+  // --------------------------------------------------------------------------
+  task spi_wr(bit [5:0] addr, bit [31:0] data);
+    spi_write_seq s = spi_write_seq::type_id::create("spi_wr");
+    s.addr = addr;
+    s.data = data;
+    s.start(env.spi_agt.sqr);
+  endtask
+
+  task spi_rd(input bit [5:0] addr, output bit [31:0] data);
+    spi_read_seq s = spi_read_seq::type_id::create("spi_rd");
+    s.addr = addr;
+    s.start(env.spi_agt.sqr);
+    data = s.rdata;
+  endtask
+
+  task mem_wr(bit [9:0] addr, bit [31:0] data);
+    mem_write_seq s = mem_write_seq::type_id::create("mem_wr");
+    s.addr = addr;
+    s.data = data;
+    s.start(env.mem_agt.sqr);
+  endtask
+
+  task mem_rd(input bit [9:0] addr, output bit [31:0] data);
+    mem_read_seq s = mem_read_seq::type_id::create("mem_rd");
+    s.addr = addr;
+    s.start(env.mem_agt.sqr);
+    data = s.rdata;
+  endtask
+
   function void report_phase(uvm_phase phase);
     uvm_report_server srv = uvm_report_server::get_server();
 

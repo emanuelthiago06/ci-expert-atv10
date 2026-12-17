@@ -215,6 +215,8 @@ struct	_vcs_dpi_rsrc_msg_struct	{
 
  extern SV_STRING fsdbTransDPI_get_class_str(/* OUTPUT */int *state, /* INPUT */const char* class_var_name, /* INPUT */const char* options);
 
+ extern void c_aes_process(const /* INPUT */svBitVecVal *key, const /* INPUT */svBitVecVal *iv, const /* INPUT */svBitVecVal *block_in, /* OUTPUT */svBitVecVal *block_out, /* INPUT */int mode, /* INPUT */int is_decrypt);
+
  extern void* svapfGetAttempt(/* INPUT */unsigned int assertHandle);
 
  extern void svapfReportResult(/* INPUT */unsigned int assertHandle, /* INPUT */void* ptrAttempt, /* INPUT */int result);

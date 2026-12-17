@@ -68,7 +68,7 @@ sim: $(SIMV)
 gui: $(SIMV)
 	$(SIMV) $(RUN_FLAGS) -gui -l $(LOG_DIR)/$(TEST)_$(SEED)_gui.log
 
-$(SIMV):
+$(SIMV): Makefile tb.f rtl.f $(wildcard ../tb/tests/*.sv* ../tb/env/*.sv* ../tb/refmod/*.svh ../tb/agents/*/*.sv* ../tb/*.sv)
 	$(MAKE) compile
 
 clean:

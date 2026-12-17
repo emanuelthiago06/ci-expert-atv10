@@ -14,6 +14,8 @@ class minisoc_env extends uvm_env;
   spi_agent spi_agt;
   mem_agent mem_agt;
 
+  minisoc_vsequencer vsqr;
+
   aes_refmod refmod;
 
   function new(string name, uvm_component parent);
@@ -40,7 +42,10 @@ class minisoc_env extends uvm_env;
     spi_agt     = spi_agent::type_id::create("spi_agt", this);
     mem_agt     = mem_agent::type_id::create("mem_agt", this);
 
-    refmod      = aes_refmod::type_id::create("refmod", this);
+    vsqr        = minisoc_vsequencer::type_id::create("vsqr", this);
+
+    if (cfg.enable_refmod)
+      refmod = aes_refmod::type_id::create("refmod", this);
   endfunction
 
   // monitors -> reference model
@@ -48,8 +53,19 @@ class minisoc_env extends uvm_env;
   //   memory items -> analysis imp  (refmod.mem_imp)
   function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
-    spi_agt.mon.ap.connect(refmod.spi_fifo.analysis_export);
-    mem_agt.mon.ap.connect(refmod.mem_imp);
+
+    // virtual sequencer -> agent sequencers
+    vsqr.ref_clk_sqr = ref_clk_agt.sqr;
+    vsqr.mem_clk_sqr = mem_clk_agt.sqr;
+    vsqr.rst_sqr = rst_agt.sqr;
+    vsqr.spi_sqr = spi_agt.sqr;
+    vsqr.mem_sqr = mem_agt.sqr;
+    vsqr.refmod  = refmod;
+
+    if (cfg.enable_refmod) begin
+      spi_agt.mon.ap.connect(refmod.spi_fifo.analysis_export);
+      mem_agt.mon.ap.connect(refmod.mem_imp);
+    end
   endfunction
 
 endclass : minisoc_env

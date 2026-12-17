@@ -1,0 +1,11 @@
+{"vcs1":{"timestamp_begin":1797450606.883449891, "rt":5.65, "ut":5.74, "st":0.19}}
+{"vcselab":{"timestamp_begin":1797450612.564744770, "rt":0.18, "ut":0.09, "st":0.02}}
+{"link":{"timestamp_begin":1797450612.765004907, "rt":0.40, "ut":0.31, "st":0.10}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1797450606.693488359}
+{"VCS_COMP_START_TIME": 1797450606.693488359}
+{"VCS_COMP_END_TIME": 1797450613.208972828}
+{"elabcom":{"timestamp_begin":1797450607.827353658,"rt":0.25, "ut":0.17, "st":0.03}}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -kdb -debug_access+all +lint=TFIPC-L -assert svaext -f rtl.f -f tb.f -top tb_top -o ./simv_manual +define+MINISOC_NO_REFMOD -Mdir=csrc_manual -l ../doc/evidencia_ecb/sem_refmod/compile.log"}
+{"kdb": {"elabcom_name":"<Kdbresolver>", "log_dir":"./simv_manual.daidir/kdbresolverLog"}}
+{"vcs1": {"peak_mem": 601100}}
+{"vcselab": {"peak_mem": 267732}}

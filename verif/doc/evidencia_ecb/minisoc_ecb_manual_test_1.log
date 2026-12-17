@@ -1,0 +1,199 @@
+Command: /home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/sim/./simv +UVM_TESTNAME=minisoc_ecb_manual_test +ntb_random_seed=1 +UVM_VERBOSITY=UVM_MEDIUM -l ../doc/evidencia_ecb/minisoc_ecb_manual_test_1.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Dec 16 16:31 2026
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh(407) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test minisoc_ecb_manual_test...
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh(594) @ 0: reporter [UVMTOP] UVM testbench topology:
+------------------------------------------------------------------
+Name                       Type                        Size  Value
+------------------------------------------------------------------
+uvm_test_top               minisoc_ecb_manual_test     -     @365 
+  env                      minisoc_env                 -     @395 
+    mem_agt                mem_agent                   -     @464 
+      drv                  mem_driver                  -     @632 
+        rsp_port           uvm_analysis_port           -     @651 
+        seq_item_port      uvm_seq_item_pull_port      -     @641 
+      mon                  mem_monitor                 -     @486 
+        ap                 uvm_analysis_port           -     @663 
+      sqr                  mem_sequencer               -     @495 
+        rsp_export         uvm_analysis_export         -     @504 
+        seq_item_export    uvm_seq_item_pull_imp       -     @622 
+        arbitration_queue  array                       0     -    
+        lock_queue         array                       0     -    
+        num_last_reqs      integral                    32    'd1  
+        num_last_rsps      integral                    32    'd1  
+    mem_clk_agt            clk_agent                   -     @428 
+      drv                  clk_driver                  -     @828 
+        rsp_port           uvm_analysis_port           -     @847 
+        seq_item_port      uvm_seq_item_pull_port      -     @837 
+      mon                  clk_monitor                 -     @682 
+        ap                 uvm_analysis_port           -     @859 
+      sqr                  clk_sequencer               -     @691 
+        rsp_export         uvm_analysis_export         -     @700 
+        seq_item_export    uvm_seq_item_pull_imp       -     @818 
+        arbitration_queue  array                       0     -    
+        lock_queue         array                       0     -    
+        num_last_reqs      integral                    32    'd1  
+        num_last_rsps      integral                    32    'd1  
+    ref_clk_agt            clk_agent                   -     @419 
+      drv                  clk_driver                  -     @1024
+        rsp_port           uvm_analysis_port           -     @1043
+        seq_item_port      uvm_seq_item_pull_port      -     @1033
+      mon                  clk_monitor                 -     @878 
+        ap                 uvm_analysis_port           -     @1055
+      sqr                  clk_sequencer               -     @887 
+        rsp_export         uvm_analysis_export         -     @896 
+        seq_item_export    uvm_seq_item_pull_imp       -     @1014
+        arbitration_queue  array                       0     -    
+        lock_queue         array                       0     -    
+        num_last_reqs      integral                    32    'd1  
+        num_last_rsps      integral                    32    'd1  
+    refmod                 aes_refmod                  -     @473 
+      ap                   uvm_analysis_port           -     @1139
+      mem_imp              uvm_analysis_imp_mem        -     @1129
+      spi_fifo             uvm_tlm_analysis_fifo #(T)  -     @1070
+        analysis_export    uvm_analysis_imp            -     @1119
+        get_ap             uvm_analysis_port           -     @1109
+        get_peek_export    uvm_get_peek_imp            -     @1089
+        put_ap             uvm_analysis_port           -     @1099
+        put_export         uvm_put_imp                 -     @1079
+    rst_agt                rst_agent                   -     @446 
+      drv                  rst_driver                  -     @1299
+        rsp_port           uvm_analysis_port           -     @1318
+        seq_item_port      uvm_seq_item_pull_port      -     @1308
+      mon                  rst_monitor                 -     @1153
+        ap                 uvm_analysis_port           -     @1330
+      sqr                  rst_sequencer               -     @1162
+        rsp_export         uvm_analysis_export         -     @1171
+        seq_item_export    uvm_seq_item_pull_imp       -     @1289
+        arbitration_queue  array                       0     -    
+        lock_queue         array                       0     -    
+        num_last_reqs      integral                    32    'd1  
+        num_last_rsps      integral                    32    'd1  
+    spi_agt                spi_agent                   -     @455 
+      drv                  spi_driver                  -     @1495
+        rsp_port           uvm_analysis_port           -     @1514
+        seq_item_port      uvm_seq_item_pull_port      -     @1504
+      mon                  spi_monitor                 -     @1349
+        ap                 uvm_analysis_port           -     @1526
+      sqr                  spi_sequencer               -     @1358
+        rsp_export         uvm_analysis_export         -     @1367
+        seq_item_export    uvm_seq_item_pull_imp       -     @1485
+        arbitration_queue  array                       0     -    
+        lock_queue         array                       0     -    
+        num_last_reqs      integral                    32    'd1  
+        num_last_rsps      integral                    32    'd1  
+    sys_clk_agt            clk_agent                   -     @437 
+      mon                  clk_monitor                 -     @1545
+        ap                 uvm_analysis_port           -     @1555
+------------------------------------------------------------------
+
+UVM_INFO ../tb/agents/rst_agent/rst_monitor.svh(54) @ 1000: uvm_test_top.env.rst_agt.mon [RST_MON] RST_ASSERT @1000
+UVM_INFO ../tb/agents/clk_agent/clk_monitor.svh(111) @ 2000: uvm_test_top.env.ref_clk_agt.mon [CLK_MON] CLK_START period=500ps (2000.0 MHz) @1750
+UVM_INFO ../tb/agents/rst_agent/rst_monitor.svh(54) @ 11000: uvm_test_top.env.rst_agt.mon [RST_MON] RST_DEASSERT @11000 (width=10000ps)
+UVM_INFO ../tb/agents/clk_agent/clk_monitor.svh(111) @ 35000: uvm_test_top.env.mem_clk_agt.mon [CLK_MON] CLK_START period=10000ps (100.0 MHz) @35000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 1651000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0e data=0x0000000e nbits=40 miso=0x0000000000 @61000
+UVM_INFO ../tb/agents/clk_agent/clk_monitor.svh(111) @ 1682000: uvm_test_top.env.sys_clk_agt.mon [CLK_MON] CLK_START period=4000ps (250.0 MHz) @1681750
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 3311000: uvm_test_top.env.spi_agt.mon [SPI_MON] READ  addr=0x0f data=0x00000000 nbits=40 miso=0x0000000000 @1721000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 4971000: uvm_test_top.env.spi_agt.mon [SPI_MON] READ  addr=0x3f data=0x00000000 nbits=40 miso=0x0000000001 @3381000
+UVM_INFO ../tb/tests/minisoc_aes_test.svh(225) @ 5041000: uvm_test_top [AES_TEST] PLL locked after 1 poll(s)
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 5055000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x000 data=0x9cb89095
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 6645000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x00 data=0xeb626583 nbits=40 miso=0x0000000000 @5055000
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 6735000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x001 data=0x4d811375
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 8325000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x01 data=0x7db058c2 nbits=40 miso=0x0000000000 @6735000
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 8415000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x002 data=0x412aefd9
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 10005000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x02 data=0xed3ee256 nbits=40 miso=0x0000000000 @8415000
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 10095000: uvm_test_top.env.mem_agt.mon [MEM_MON] WRITE addr=0x003 data=0xaceea8f1
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 11685000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x03 data=0xa855480f nbits=40 miso=0x0000000000 @10095000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 13345000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0a data=0x00000001 nbits=40 miso=0x0000000000 @11755000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 15005000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0b data=0x00000000 nbits=40 miso=0x0000000000 @13415000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 16665000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0e data=0x0000000f nbits=40 miso=0x0000000000 @15075000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 18325000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0b data=0x00000001 nbits=40 miso=0x0000000000 @16735000
+UVM_INFO ../tb/refmod/aes_refmod.svh(215) @ 18325000: uvm_test_top.env.refmod [REFMOD] prediction: ECB ENCRYPT blocks=1 error=0 key=eb6265837db058c2ed3ee256a855480f iv=00000000000000000000000000000000 counter=0000000000000000
+UVM_INFO ../tb/refmod/aes_refmod.svh(217) @ 18325000: uvm_test_top.env.refmod [REFMOD]   block 0: in=9cb890954d811375412aefd9aceea8f1  expected=ed79372984418cfde6e3d06180ee6334
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 19985000: uvm_test_top.env.spi_agt.mon [SPI_MON] READ  addr=0x0c data=0x00000000 nbits=40 miso=0x0000000000 @18395000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 21645000: uvm_test_top.env.spi_agt.mon [SPI_MON] READ  addr=0x3f data=0x00000000 nbits=40 miso=0x000000000a @20055000
+ENCRYPT AES_STATUS=0000000a BLOCKS_DONE=1
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 23305000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0e data=0x0000000e nbits=40 miso=0x0000000000 @21715000
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 23400000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x000 data=0xed793729
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 23420000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x001 data=0x84418cfd
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 23440000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x002 data=0xe6e3d061
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 23460000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x003 data=0x80ee6334
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 25050000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0b data=0x00000002 nbits=40 miso=0x0000000000 @23460000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 26710000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0e data=0x0000000f nbits=40 miso=0x0000000000 @25120000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 28370000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0b data=0x00000003 nbits=40 miso=0x0000000000 @26780000
+UVM_INFO ../tb/refmod/aes_refmod.svh(215) @ 28370000: uvm_test_top.env.refmod [REFMOD] prediction: ECB DECRYPT blocks=1 error=0 key=eb6265837db058c2ed3ee256a855480f iv=00000000000000000000000000000000 counter=0000000000000000
+UVM_INFO ../tb/refmod/aes_refmod.svh(217) @ 28370000: uvm_test_top.env.refmod [REFMOD]   block 0: in=ed79372984418cfde6e3d06180ee6334  expected=9cb890954d811375412aefd9aceea8f1
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 30030000: uvm_test_top.env.spi_agt.mon [SPI_MON] READ  addr=0x0c data=0x00000000 nbits=40 miso=0x0000000000 @28440000
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 31690000: uvm_test_top.env.spi_agt.mon [SPI_MON] READ  addr=0x3f data=0x00000000 nbits=40 miso=0x000000000a @30100000
+DECRYPT AES_STATUS=0000000a BLOCKS_DONE=1
+UVM_INFO ../tb/agents/spi_agent/spi_monitor.svh(48) @ 33350000: uvm_test_top.env.spi_agt.mon [SPI_MON] WRITE addr=0x0e data=0x0000000e nbits=40 miso=0x0000000000 @31760000
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 33440000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x000 data=0x9cb89095
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 33460000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x001 data=0x4d811375
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 33480000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x002 data=0x412aefd9
+UVM_INFO ../tb/agents/mem_agent/mem_monitor.svh(43) @ 33500000: uvm_test_top.env.mem_agt.mon [MEM_MON] READ  addr=0x003 data=0xaceea8f1
+
+=== Conferencia manual AES-128 ECB | 1 bloco ===
+Chave            eb6265837db058c2ed3ee256a855480f
+Endereco   Original   Cifrado    Recuperado
+0x000      9cb89095   ed793729   9cb89095
+0x001      4d811375   84418cfd   4d811375
+0x002      412aefd9   e6e3d061   412aefd9
+0x003      aceea8f1   80ee6334   aceea8f1
+Cifra esperada   ed79372984418cfde6e3d06180ee6334
+Cifra do DUT     ed79372984418cfde6e3d06180ee6334
+Original         9cb890954d811375412aefd9aceea8f1
+Recuperado       9cb890954d811375412aefd9aceea8f1
+
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 33500000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../tb/refmod/aes_refmod.svh(290) @ 33500000: uvm_test_top.env.refmod [REFMOD] 2 AES operation(s) predicted
+UVM_INFO ../tb/tests/minisoc_base_test.svh(60) @ 33500000: uvm_test_top [RESULT] *** TEST PASSED ***
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 33500000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   48
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[AES_TEST]     1
+[CLK_MON]     3
+[MEM_MON]    12
+[REFMOD]     5
+[RESULT]     1
+[RNTST]     1
+[RST_MON]     2
+[SPI_MON]    20
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called from file "/Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh", line 532.
+$finish at simulation time             33500000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 33500000 ps
+CPU Time:      0.170 seconds;       Data structure size:   0.8Mb
+Wed Dec 16 16:31:03 2026

@@ -1,0 +1,11 @@
+{"vcs1":{"timestamp_begin":1797457054.843518182, "rt":4.59, "ut":4.72, "st":0.18}}
+{"vcselab":{"timestamp_begin":1797457059.464300601, "rt":0.17, "ut":0.08, "st":0.03}}
+{"link":{"timestamp_begin":1797457059.658317422, "rt":0.26, "ut":0.17, "st":0.10}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1797457054.653547333}
+{"VCS_COMP_START_TIME": 1797457054.653547333}
+{"VCS_COMP_END_TIME": 1797457059.966916849}
+{"elabcom":{"timestamp_begin":1797457055.783804203,"rt":0.25, "ut":0.17, "st":0.03}}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -kdb -debug_access+all +lint=TFIPC-L -assert svaext -f rtl.f -f tb.f -top tb_top -o ./simv /home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/tb/refmod/cpp/aes_dpi_wrapper.cpp /home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/tb/refmod/cpp/aux_aes.cpp -CFLAGS -std=c++11 -I/tmp/ciexpert-cryptopp-local/include -I/home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/tb/refmod/cpp /tmp/ciexpert-cryptopp-local/lib/libcryptopp.a -l logs/compile.log"}
+{"kdb": {"elabcom_name":"<Kdbresolver>", "log_dir":"./simv.daidir/kdbresolverLog"}}
+{"vcs1": {"peak_mem": 600660}}
+{"vcselab": {"peak_mem": 267716}}

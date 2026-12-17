@@ -1,0 +1,8 @@
+Command exited with non-zero status 255
+{"vcs1":{"timestamp_begin":1797463471.804325449, "rt":0.92, "ut":0.93, "st":0.08}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1797463471.614856413}
+{"VCS_COMP_START_TIME": 1797463471.614856413}
+{"VCS_COMP_END_TIME": 1797463472.750120548}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -kdb -debug_access+all +lint=TFIPC-L -assert svaext -f rtl.f -f tb.f -top tb_top -o ./simv /home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/tb/refmod/cpp/aes_dpi_wrapper.cpp /home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/tb/refmod/cpp/aux_aes.cpp -CFLAGS -std=c++11 -I/tmp/ciexpert-cryptopp-local/include -I/home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/tb/refmod/cpp /tmp/ciexpert-cryptopp-local/lib/libcryptopp.a -l logs/compile.log"}
+{"kdb": {"elabcom_name":"<Kdbresolver>", "log_dir":"./simv.daidir/kdbresolverLog"}}
+{"vcs1": {"peak_mem": 497360}}

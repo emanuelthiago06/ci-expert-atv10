@@ -11,6 +11,7 @@ class minisoc_env_cfg extends uvm_object;
   rst_agent_cfg rst_cfg;
   spi_agent_cfg spi_cfg;
   mem_agent_cfg mem_cfg;
+  bit enable_refmod = 0;  // Only tests using TLM predictions opt in.
 
   function new(string name = "minisoc_env_cfg");
     super.new(name);

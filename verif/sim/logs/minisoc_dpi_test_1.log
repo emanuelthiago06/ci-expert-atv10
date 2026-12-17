@@ -1,0 +1,134 @@
+Command: /home/xmen-aluno/Documents/ciexpertatv10/ci-expert-atv10/verif/sim/./simv +UVM_TESTNAME=minisoc_dpi_test +ntb_random_seed=1 +UVM_VERBOSITY=UVM_MEDIUM -l logs/minisoc_dpi_test_1.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Dec 16 17:58 2026
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh(407) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test minisoc_dpi_test...
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh(594) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               minisoc_dpi_test        -     @365 
+  env                      minisoc_env             -     @395 
+    mem_agt                mem_agent               -     @464 
+      drv                  mem_driver              -     @623 
+        rsp_port           uvm_analysis_port       -     @642 
+        seq_item_port      uvm_seq_item_pull_port  -     @632 
+      mon                  mem_monitor             -     @477 
+        ap                 uvm_analysis_port       -     @654 
+      sqr                  mem_sequencer           -     @486 
+        rsp_export         uvm_analysis_export     -     @495 
+        seq_item_export    uvm_seq_item_pull_imp   -     @613 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    mem_clk_agt            clk_agent               -     @428 
+      drv                  clk_driver              -     @819 
+        rsp_port           uvm_analysis_port       -     @838 
+        seq_item_port      uvm_seq_item_pull_port  -     @828 
+      mon                  clk_monitor             -     @673 
+        ap                 uvm_analysis_port       -     @850 
+      sqr                  clk_sequencer           -     @682 
+        rsp_export         uvm_analysis_export     -     @691 
+        seq_item_export    uvm_seq_item_pull_imp   -     @809 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    ref_clk_agt            clk_agent               -     @419 
+      drv                  clk_driver              -     @1015
+        rsp_port           uvm_analysis_port       -     @1034
+        seq_item_port      uvm_seq_item_pull_port  -     @1024
+      mon                  clk_monitor             -     @869 
+        ap                 uvm_analysis_port       -     @1046
+      sqr                  clk_sequencer           -     @878 
+        rsp_export         uvm_analysis_export     -     @887 
+        seq_item_export    uvm_seq_item_pull_imp   -     @1005
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    rst_agt                rst_agent               -     @446 
+      drv                  rst_driver              -     @1211
+        rsp_port           uvm_analysis_port       -     @1230
+        seq_item_port      uvm_seq_item_pull_port  -     @1220
+      mon                  rst_monitor             -     @1065
+        ap                 uvm_analysis_port       -     @1242
+      sqr                  rst_sequencer           -     @1074
+        rsp_export         uvm_analysis_export     -     @1083
+        seq_item_export    uvm_seq_item_pull_imp   -     @1201
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    spi_agt                spi_agent               -     @455 
+      drv                  spi_driver              -     @1407
+        rsp_port           uvm_analysis_port       -     @1426
+        seq_item_port      uvm_seq_item_pull_port  -     @1416
+      mon                  spi_monitor             -     @1261
+        ap                 uvm_analysis_port       -     @1438
+      sqr                  spi_sequencer           -     @1270
+        rsp_export         uvm_analysis_export     -     @1279
+        seq_item_export    uvm_seq_item_pull_imp   -     @1397
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    sys_clk_agt            clk_agent               -     @437 
+      mon                  clk_monitor             -     @1457
+        ap                 uvm_analysis_port       -     @1467
+--------------------------------------------------------------
+
+UVM_INFO ../tb/tests/minisoc_dpi_test.svh(24) @ 0: uvm_test_top [DPI_TEST] 1) FIPS-197 Appendix B
+UVM_INFO ../tb/tests/minisoc_dpi_test.svh(47) @ 0: uvm_test_top [CHK-DPI-00] KAT-B encrypt = 3925841d02dc09fbdc118597196a0b32 - OK
+UVM_INFO ../tb/tests/minisoc_dpi_test.svh(52) @ 0: uvm_test_top [CHK-DPI-00] KAT-B decrypt = 3243f6a8885a308d313198a2e0370734 - OK
+UVM_INFO ../tb/tests/minisoc_dpi_test.svh(30) @ 0: uvm_test_top [DPI_TEST] 2) FIPS-197 Appendix C.1
+UVM_INFO ../tb/tests/minisoc_dpi_test.svh(47) @ 0: uvm_test_top [CHK-DPI-00] KAT-C1 encrypt = 69c4e0d86a7b0430d8cdb78070b4c55a - OK
+UVM_INFO ../tb/tests/minisoc_dpi_test.svh(52) @ 0: uvm_test_top [CHK-DPI-00] KAT-C1 decrypt = 00112233445566778899aabbccddeeff - OK
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../tb/tests/minisoc_base_test.svh(124) @ 0: uvm_test_top [RESULT] *** TEST PASSED ***
+UVM_INFO /Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[CHK-DPI-00]     4
+[DPI_TEST]     2
+[RESULT]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called from file "/Tools/synopsys/vcs/X-2025.06-SP2/etc/uvm-1.2/base/uvm_root.svh", line 532.
+$finish at simulation time                    0
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 0 ps
+CPU Time:      0.120 seconds;       Data structure size:   0.7Mb
+Wed Dec 16 17:58:50 2026
